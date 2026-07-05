@@ -1,20 +1,17 @@
 const express = require("express");
+const dotenv = require("dotenv");
+const healthRoutes = require("./src/routes/healthRoutes");
 
-const app = express(); //Creates Express application.
+dotenv.config();
 
-const PORT = 5000; //Backend will run on port 5000.
+const app = express();
 
-app.get("/", (req, res) => {
-    res.send("CareerPilot AI Backend Running"); //Sends text back to browser.
-});
-//When browser visits:
+app.use(express.json());
 
-// http://localhost:5000
+app.use("/api/health", healthRoutes);
 
-// this route runs.
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log(`Server running on port: http://localhost:5000`);
-    
-     //Starts backend.
+  console.log(`CareerPilot AI server running on port ${PORT}`);
 });

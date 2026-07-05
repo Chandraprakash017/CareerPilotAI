@@ -1,0 +1,14 @@
+# Dependencies
+Frontend/node_modules/
+Backend/node_modules/
+
+# Environment variables
+Frontend/.env
+Backend/.env
+
+# Build files
+Frontend/dist/
+Backend/dist/
+
+# macOS
+.DS_Store
